@@ -1,0 +1,34 @@
+.sky { color: var(--white); background: var(--teal); transition: background-color 0.35s; }
+.sky[data-sky='fajr'] { background: #1b2f73; }
+.sky[data-sky='sunrise'] { background: var(--coral); }
+.sky[data-sky='dhuhr'] { background: #1c67a5; }
+.sky[data-sky='maghrib'] { background: #8e3360; }
+.sky[data-sky='isha'] { background: var(--ink); }
+
+.inner { max-width: var(--page); margin-inline: auto; padding: 20px var(--gutter) 0; }
+.top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+app-place-picker { margin-inline-start: -8px; }
+.date { font-size: 15px; font-weight: 500; text-align: end; }
+
+h1 { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-top: 8px; font-size: clamp(52px, 9vw, 104px); line-height: 1.3; }
+.time { font-size: 0.7em; white-space: nowrap; }
+.time small { font: 500 0.5em var(--font-ui); }
+.note { font-size: clamp(17px, 2vw, 22px); }
+
+.arc { position: relative; height: clamp(200px, 30vh, 320px); margin-top: 8px; overflow: hidden; }
+.arc svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.arc path { fill: none; stroke: rgb(255 255 255 / 0.75); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.ground { position: absolute; inset: 0; background: rgb(0 0 0 / 0.24); }
+.dot, .sun { position: absolute; border-radius: 50%; transform: translate(-50%, -50%); }
+.dot { width: 9px; height: 9px; background: var(--white); }
+.sun { width: 32px; height: 32px; background: var(--sun); border: 3px solid var(--white); transition: left 0.5s, top 0.5s; }
+
+.times { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; width: 100%; max-width: var(--page); margin: 0 auto; padding: 24px var(--gutter); list-style: none; }
+.times button { width: 100%; min-height: 96px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 0 14px; border: 0; border-radius: 12px; background: none; font-size: 18px; font-weight: 500; }
+.times button:hover { background: var(--pale); }
+.times button[aria-pressed='true'] { background: var(--pale); font-weight: 700; }
+
+@media (max-width: 759px) {
+  .times { grid-template-columns: 1fr; gap: 0; padding: 8px 12px; }
+  .times button { min-height: 50px; flex-direction: row; justify-content: space-between; }
+}

@@ -1,0 +1,22 @@
+:host { flex: 1; display: flex; flex-direction: column; }
+.page { width: 100%; flex: 1; display: flex; flex-direction: column; gap: 16px; }
+.stage { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 340px; align-items: center; gap: 48px; }
+.words { animation: appear 0.35s ease-out; display: flex; flex-direction: column; gap: 12px; text-align: center; }
+.text { font: 400 clamp(27px, 3.4vw, 40px)/1.95 var(--font-text); text-wrap: balance; }
+.text.quran { font-family: var(--font-quran); line-height: 2.2; }
+.text.long { font-size: clamp(21px, 2.4vw, 29px); }
+.counter { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.tap { position: relative; width: 212px; height: 212px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: var(--primary); color: var(--white); font-weight: 500; touch-action: manipulation; user-select: none; }
+.tap:active { background: var(--primary-hover); }
+.tap svg { position: absolute; inset: 0; transform: rotate(-90deg) scaleY(-1); }
+circle { fill: none; stroke: rgb(255 255 255 / 0.22); stroke-width: 8; }
+circle.done { stroke: var(--sun); transition: stroke-dashoffset 0.2s; }
+.n { font: 600 68px/1.2 var(--font-title); }
+.actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; }
+.actions .btn { padding: 0 8px; font-size: 16px; }
+.finished { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; font-size: 18px; }
+.finished ng-icon { padding: 16px; border-radius: 50%; background: var(--teal); color: var(--white); box-sizing: content-box; animation: pop 0.5s ease-out; }
+.finished h2 { font-size: 36px; }
+@media (max-width: 759px) {
+  .stage { grid-template-columns: 1fr; grid-template-rows: 1fr auto; gap: 24px; }
+}

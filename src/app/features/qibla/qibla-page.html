@@ -1,0 +1,36 @@
+<div class="page">
+  <div class="words">
+    <div class="top"><h1>القبلة</h1><app-place-picker /></div>
+    <p class="instruction" [attr.aria-live]="turn() === null ? null : 'polite'">{{ instruction() }}</p>
+    <dl>
+      <div><dt>الزاوية من الشمال</dt><dd>{{ digits(degrees()) }}°</dd></div>
+      <div><dt>المسافة إلى الكعبة</dt><dd>{{ distance() }} كم</dd></div>
+    </dl>
+    @if (touch && turn() === null) {
+      <button type="button" class="btn" (click)="startCompass()">استخدام بوصلة الجهاز</button>
+    }
+    @if (message()) { <p role="alert">{{ message() }}</p> }
+    @if (turn() === null) {
+      <p class="hint">أعلى الدائرة هو الشمال. وجّه نفسك نحو الشمال ثم اتجه حيث يشير السهم.</p>
+    } @else {
+      <p class="hint">أبعد الجهاز عن المعادن والمغناطيس لقراءة أدق.</p>
+    }
+  </div>
+
+  <div class="dial" [class.aligned]="aligned()">
+    <svg viewBox="0 0 300 300" role="img" [attr.aria-label]="'القبلة على زاوية ' + degrees() + ' درجة من الشمال، باتجاه ' + direction()" [style.transform]="'rotate(' + -(heading() ?? 0) + 'deg)'">
+      @for (t of ticks; track t.angle) {
+        <path class="tick" [attr.d]="t.long ? 'M150 6v14' : 'M150 6v7'" [attr.transform]="'rotate(' + t.angle + ' 150 150)'" />
+      }
+      @for (m of marks; track m.name) {
+        <text [attr.x]="m.x" [attr.y]="m.y" dy="6" [attr.transform]="'rotate(' + (heading() ?? 0) + ' ' + m.x + ' ' + m.y + ')'">{{ m.name }}</text>
+      }
+      <g class="needle" [style.transform]="'rotate(' + bearing() + 'deg)'">
+        <path class="arm" d="M150 150V104" />
+        <rect x="131" y="62" width="38" height="38" rx="3" /><path class="band" d="M131 75h38" />
+      </g>
+      <circle cx="150" cy="150" r="7" />
+    </svg>
+    <i aria-hidden="true"></i>
+  </div>
+</div>

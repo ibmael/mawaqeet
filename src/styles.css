@@ -1,0 +1,119 @@
+@import '@fontsource/reem-kufi/500.css';
+@import '@fontsource/reem-kufi/600.css';
+@import '@fontsource/ibm-plex-sans-arabic/400.css';
+@import '@fontsource/ibm-plex-sans-arabic/500.css';
+@import '@fontsource/ibm-plex-sans-arabic/600.css';
+@import '@fontsource/ibm-plex-sans-arabic/700.css';
+@import '@fontsource/amiri/400.css';
+@import '@fontsource/amiri/700.css';
+@import '@fontsource/amiri-quran/400.css';
+
+:root {
+  --ink: #14205a;
+  --cobalt: #1b3a8c;
+  --cobalt-soft: #2c4c9f;
+  --teal: #17758a;
+  --teal-deep: #0f5868;
+  --coral: #b8432c;
+  --sun: #f6c453;
+  --white: #ffffff;
+
+  /* Roles: these change with the theme, the named colors above do not. */
+  --bg: #ffffff;
+  --text: var(--ink);
+  --muted: #4f5b7c;
+  --line: #dce4ec;
+  --pale: #eef4f8;
+  --pale-hover: #e0eaf2;
+  --field: #8190ae;
+  --accent: var(--cobalt);
+  --accent-alt: var(--teal);
+  --primary: var(--cobalt);
+  --primary-hover: var(--ink);
+  --band: var(--teal);
+  --danger: var(--coral);
+  --off: #d3dbe6;
+  --off-text: #44506f;
+  --player: var(--cobalt);
+  --player-bar: var(--ink);
+  color-scheme: light;
+
+  --font-ui: 'IBM Plex Sans Arabic', sans-serif;
+  --font-title: 'Reem Kufi', 'IBM Plex Sans Arabic', sans-serif;
+  --font-text: 'Amiri', serif;
+  --font-quran: 'Amiri Quran', 'Amiri', serif;
+
+  --page: 1080px;
+  --gutter: 24px;
+}
+
+:root[data-theme='dark'] {
+  --bg: #0e1640;
+  --text: #eaf0fb;
+  --muted: #b0bcdd;
+  --line: #2e3a78;
+  --pale: #1c2760;
+  --pale-hover: #26337a;
+  --field: #7d8cc0;
+  --accent: var(--sun);
+  --accent-alt: #6ccbdc;
+  --primary: #2f56c0;
+  --primary-hover: #2647a3;
+  --band: var(--teal-deep);
+  --danger: #ff9b85;
+  --off: #26305f;
+  --off-text: #a3afd3;
+  --player: var(--bg);
+  --player-bar: #1c2760;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.6 var(--font-ui); }
+h1, h2, h3 { font-family: var(--font-title); font-weight: 600; line-height: 1.4; margin: 0; text-wrap: balance; }
+h1 { font-size: 32px; }
+p { margin: 0; }
+a { color: var(--accent); }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+ng-icon { flex-shrink: 0; }
+
+:focus-visible { outline: 3px solid #e39a2d; outline-offset: 2px; }
+
+.page { max-width: var(--page); margin-inline: auto; padding: 24px var(--gutter) 40px; }
+.muted { color: var(--muted); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 52px; padding: 0 20px; border: 0; border-radius: 14px;
+  background: var(--pale); color: var(--accent); font-weight: 600; font-size: 17px; text-decoration: none;
+}
+.btn:hover { background: var(--pale-hover); }
+.btn.primary { background: var(--primary); color: var(--white); }
+.btn.primary:hover { background: var(--primary-hover); }
+.btn:disabled, .btn.primary:disabled { background: var(--off); color: var(--off-text); cursor: not-allowed; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  min-height: 44px; padding: 0 18px; border: 0; border-radius: 12px;
+  background: var(--pale); color: var(--text); font-weight: 600; font-size: 15px;
+}
+.chip[aria-pressed='true'] { background: var(--primary); color: var(--white); }
+
+.back { display: flex; align-items: center; gap: 4px; }
+.back a { width: 44px; height: 44px; margin-inline-start: -12px; display: grid; place-items: center; color: inherit; font-size: 24px; }
+.back h1 { font-size: 26px; }
+
+.quote { font: 400 26px/1.85 var(--font-text); }
+
+.card { padding: 20px 24px; border-radius: 16px; background: var(--pale); }
+
+/* Moving between sections cross-fades the page while the navigation stays put. */
+::view-transition-group(root) { animation-duration: 0.28s; }
+@keyframes appear { from { opacity: 0; transform: translateY(10px); } }
+@keyframes pop { 0% { transform: scale(0.4); opacity: 0; } 70% { transform: scale(1.12); opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; animation-delay: 0s !important; }
+}

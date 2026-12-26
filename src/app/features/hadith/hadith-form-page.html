@@ -1,0 +1,46 @@
+<div class="page">
+  <div class="back">
+    <a routerLink="/hadith" aria-label="الرجوع إلى الأحاديث"><ng-icon name="lucideChevronRight" aria-hidden="true" /></a>
+    <h1>{{ id() ? 'تعديل الحديث' : 'إضافة حديث' }}</h1>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="submit(el)" #el novalidate>
+    <div class="wide">
+      <label for="text">نص الحديث</label>
+      <textarea id="text" rows="4" formControlName="text" [attr.aria-invalid]="invalid('text')" aria-describedby="text-error"></textarea>
+      <p class="error" id="text-error">@if (invalid('text')) { اكتب نص الحديث }</p>
+    </div>
+    <div class="wide">
+      <label for="narrator">الراوي</label>
+      <input id="narrator" formControlName="narrator" [attr.aria-invalid]="invalid('narrator')" aria-describedby="narrator-error">
+      <p class="error" id="narrator-error">@if (invalid('narrator')) { اكتب اسم الراوي }</p>
+    </div>
+    <div>
+      <label for="source">المصدر</label>
+      <input id="source" formControlName="source" placeholder="مثال: صحيح البخاري" [attr.aria-invalid]="invalid('source')" aria-describedby="source-error">
+      <p class="error" id="source-error">@if (invalid('source')) { اكتب اسم الكتاب }</p>
+    </div>
+    <div>
+      <label for="number">رقم الحديث</label>
+      <input id="number" inputmode="numeric" formControlName="number" [attr.aria-invalid]="invalid('number')" aria-describedby="number-error">
+      <p class="error" id="number-error">@if (invalid('number')) { اكتب الرقم بالأرقام فقط }</p>
+    </div>
+    <div>
+      <label for="grade">الدرجة</label>
+      <select id="grade" formControlName="grade" [attr.aria-invalid]="invalid('grade')" aria-describedby="grade-error">
+        <option value="" disabled>اختر الدرجة</option>
+        @for (g of grades; track g) { <option [value]="g">{{ g }}</option> }
+      </select>
+      <p class="error" id="grade-error">@if (invalid('grade')) { اختر درجة الحديث }</p>
+    </div>
+    <div>
+      <label for="category">التصنيف</label>
+      <select id="category" formControlName="category" [attr.aria-invalid]="invalid('category')" aria-describedby="category-error">
+        <option value="" disabled>اختر التصنيف</option>
+        @for (c of categories; track c) { <option [value]="c">{{ c }}</option> }
+      </select>
+      <p class="error" id="category-error">@if (invalid('category')) { اختر التصنيف }</p>
+    </div>
+    <button type="submit" class="btn primary wide">إرسال للمراجعة</button>
+  </form>
+</div>

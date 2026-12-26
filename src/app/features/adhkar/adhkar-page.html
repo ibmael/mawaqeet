@@ -1,0 +1,42 @@
+<div class="page">
+  <h1>{{ set().name }}</h1>
+  <div class="chips" role="group" aria-label="نوع الأذكار">
+    @for (s of sets; track s.id) {
+      <button type="button" class="chip" (click)="choose(s.id)" [attr.aria-pressed]="s.id === setId()">{{ s.name }}</button>
+    }
+  </div>
+
+  @if (dhikr(); as d) {
+    <div class="stage">
+      @for (key of [index()]; track key) {
+      <div class="words">
+        <p class="muted" aria-live="polite">الذكر {{ digits(index() + 1) }} من {{ digits(set().items.length) }}</p>
+        <p class="text" [class.quran]="d.quran" [class.long]="d.text.length > 180">{{ d.text }}</p>
+        <p class="muted">{{ d.source }}</p>
+      </div>
+      }
+      <div class="counter">
+        <button type="button" class="tap" (click)="tap()" [attr.aria-label]="'عدّ الذكر، ' + count() + ' من ' + d.count">
+          <svg viewBox="0 0 212 212" aria-hidden="true">
+            <circle cx="106" cy="106" r="96" />
+            <circle class="done" cx="106" cy="106" r="96" [attr.stroke-dasharray]="ring" [attr.stroke-dashoffset]="offset()" />
+          </svg>
+          <span class="n">{{ digits(count()) }}</span>
+          <span>من {{ digits(d.count) }}</span>
+        </button>
+        <div class="actions">
+          <button type="button" class="btn" (click)="go(index() - 1)" [disabled]="index() === 0">السابق</button>
+          <button type="button" class="btn" (click)="go(index())" [disabled]="count() === 0">إعادة العد</button>
+          <button type="button" class="btn" (click)="go(index() + 1)">التالي</button>
+        </div>
+      </div>
+    </div>
+  } @else {
+    <div class="finished" role="status">
+      <ng-icon name="lucideCheck" size="48" aria-hidden="true" />
+      <h2>أتممت {{ set().name }}</h2>
+      <p>تقبّل الله منك.</p>
+      <button type="button" class="btn primary" (click)="go(0)">البدء من جديد</button>
+    </div>
+  }
+</div>

@@ -1,0 +1,63 @@
+@if (surah(); as s) {
+  <header>
+    <div class="back">
+      <a routerLink="/quran" aria-label="الرجوع إلى السور"><ng-icon name="lucideChevronRight" aria-hidden="true" /></a>
+      <h1>سورة {{ s.name }}</h1>
+    </div>
+    <label class="reciter">
+      <span>القارئ</span>
+      <select #r (change)="player.chooseReciter(r.value)">
+        @for (x of reciters; track x.id) {
+          <option [value]="x.id" [selected]="x === player.reciter()">{{ x.fullName }}</option>
+        }
+      </select>
+    </label>
+  </header>
+
+  <div class="ayat">
+    @if (text.hasValue()) {
+      @if (basmala()) {
+        <p class="basmala">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+      }
+      @for (a of text.value(); track a.number) {
+        <button type="button" [attr.data-ayah]="a.number" [attr.aria-current]="a.number === current() ? 'true' : null" (click)="player.play(s.id, a.number)">
+          {{ a.text }} <span class="mark" [attr.aria-label]="'آية ' + a.number">{{ digits(a.number) }}</span>
+        </button>
+      }
+    } @else if (text.error()) {
+      <div class="state" role="alert">
+        <p>تعذّر تحميل نص السورة. تأكد من اتصالك بالإنترنت ثم أعد المحاولة.</p>
+        <button type="button" class="btn" (click)="text.reload()">إعادة المحاولة</button>
+      </div>
+    } @else {
+      <p class="state" role="status">جارٍ تحميل السورة…</p>
+    }
+  </div>
+
+  <section class="controls" aria-label="التحكم في التلاوة">
+    <div class="inner">
+      @if (loaded() && player.failed()) {
+        <p role="alert">تعذّر تشغيل التلاوة. تأكد من اتصالك ثم اضغط تشغيل.</p>
+      }
+      <div class="status">
+        <span>الآية {{ digits(current() || startAt()) }} من {{ digits(s.ayahs) }}</span>
+        <span>{{ playing() ? 'جارٍ التشغيل' : 'متوقف' }}</span>
+      </div>
+      <div class="bar" aria-hidden="true"><i [style.width.%]="(current() / s.ayahs) * 100"></i></div>
+      <div class="buttons">
+        <button type="button" class="btn" (click)="player.repeat.set(!player.repeat())" [attr.aria-pressed]="player.repeat()">تكرار الآية</button>
+        <div class="transport">
+          <button type="button" (click)="player.step(-1)" [disabled]="current() <= 1" aria-label="الآية السابقة"><ng-icon class="flip" name="lucideSkipBack" size="28" aria-hidden="true" /></button>
+          <button type="button" class="main" (click)="toggle()" [attr.aria-label]="playing() ? 'إيقاف مؤقت' : 'تشغيل'"><ng-icon [name]="playing() ? 'lucidePause' : 'lucidePlay'" size="32" aria-hidden="true" /></button>
+          <button type="button" (click)="player.step(1)" [disabled]="!current() || current() === s.ayahs" aria-label="الآية التالية"><ng-icon class="flip" name="lucideSkipForward" size="28" aria-hidden="true" /></button>
+        </div>
+        <button type="button" class="btn" (click)="player.cycleSpeed()">السرعة {{ digits(player.speed()).replace('.', '٫') }}×</button>
+      </div>
+    </div>
+  </section>
+} @else {
+  <div class="state">
+    <h1>لا توجد سورة بهذا الرقم</h1>
+    <a class="btn" routerLink="/quran">عرض كل السور</a>
+  </div>
+}

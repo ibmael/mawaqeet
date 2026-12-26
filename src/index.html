@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <title>مواقيت</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="مواقيت الصلاة حسب مدينتك، وأذكار الصباح والمساء، والقرآن الكريم مسموعًا، وأحاديث نبوية بمصادرها.">
+  <meta name="theme-color" content="#1b3a8c">
+  <meta property="og:title" content="مواقيت">
+  <meta property="og:description" content="مواقيت الصلاة والأذكار والقرآن الكريم والأحاديث في مكان واحد.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_EG">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script>
+    // Runs before the first paint so a dark page never flashes white.
+    try {
+      const theme = JSON.parse(localStorage.getItem('mawaqeet.preferences') || '{}').theme;
+      if (theme === 'dark' || (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
+</head>
+<body>
+  <app-root></app-root>
+</body>
+</html>

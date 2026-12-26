@@ -1,0 +1,18 @@
+<div class="screen" role="dialog" aria-modal="true" aria-label="مواقيت">
+  @for (key of [run()]; track key) {
+    <div class="art">
+      <svg viewBox="0 0 220 220" aria-hidden="true">
+        <rect x="40" y="40" width="140" height="140" />
+        <rect class="turning" x="40" y="40" width="140" height="140" />
+        <circle cx="110" cy="110" r="36" />
+      </svg>
+      <p class="name">مواقيت</p>
+    </div>
+  }
+  <div class="actions">
+    @if (offerSound()) {
+      <button type="button" class="btn" (click)="withSound()"><ng-icon name="lucideVolume2" size="22" aria-hidden="true" />تشغيل بالصوت</button>
+    }
+    <button type="button" class="btn quiet" (click)="finished.emit()" #skip>دخول</button>
+  </div>
+</div>

@@ -1,0 +1,27 @@
+<section class="sky" [attr.data-sky]="shown().id">
+  <div class="inner">
+    <div class="top">
+      <app-place-picker />
+      <p class="date">{{ date().hijri }}<br>{{ date().gregorian }}</p>
+    </div>
+    <h1><span>{{ shown().name }}</span><span class="time">{{ time().clock }} <small>{{ time().period }}</small></span></h1>
+    <p class="note">{{ note() }}</p>
+  </div>
+
+  <div class="arc" aria-hidden="true">
+    <div class="ground" [style.top.%]="horizon()"></div>
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path [attr.d]="path()" /></svg>
+    @for (p of rows(); track p.id) {
+      <i class="dot" [style.left.%]="p.point.x" [style.top.%]="p.point.y"></i>
+    }
+    <i class="sun" [style.left.%]="sunAt().x" [style.top.%]="sunAt().y"></i>
+  </div>
+</section>
+
+<ul class="times" aria-label="مواقيت اليوم">
+  @for (p of rows(); track p.id) {
+    <li>
+      <button type="button" (click)="pick(p.id)" [attr.aria-pressed]="p.active"><span>{{ p.name }}</span><time [attr.datetime]="p.at.toISOString()">{{ p.time }}</time></button>
+    </li>
+  }
+</ul>
